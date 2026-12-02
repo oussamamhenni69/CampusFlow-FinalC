@@ -1,0 +1,19 @@
+{
+  "name": "saas-ecole",
+  "version": "1.4.1",
+  "main": "server.js",
+  "scripts": {
+    "start": "node server.js",
+    "check": "node --check server.js && node --check v2.js && node --check v3.js && node --check v4.js && node --check v6.js && node --check v7.js && node --check public/app.js && node --check public/bi.js && node --check public/v6.js && node --check public/v7.js && node --check public/i18n.js && node --check tests/security.test.js",
+    "test": "node --test"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "bcryptjs": "^2.4.3",
+    "better-sqlite3": "^11.3.0",
+    "express": "^4.19.2",
+    "jsonwebtoken": "^9.0.2"
+  }
+}
