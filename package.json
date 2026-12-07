@@ -4,7 +4,7 @@
   "main": "server.js",
   "scripts": {
     "start": "node server.js",
-    "check": "node --check server.js && node --check v2.js && node --check v3.js && node --check v4.js && node --check v6.js && node --check v7.js && node --check public/app.js && node --check public/bi.js && node --check public/v6.js && node --check public/v7.js && node --check public/i18n.js && node --check tests/security.test.js",
+    "check": "node --check server.js && node --check v2.js && node --check v3.js && node --check v4.js && node --check v6.js && node --check v7.js && node --check public/app.js && node --check public/bi.js && node --check public/v6.js && node --check public/v7.js && node --check public/i18n.js && node --check tests/security.test.js && node --check tests/features.test.js && node --check tests/helpers.js && node --check shared.js",
     "test": "node --test"
   },
   "engines": {

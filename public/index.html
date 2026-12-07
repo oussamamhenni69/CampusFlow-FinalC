@@ -1,28 +1,187 @@
 <!doctype html>
 <html lang="fr">
-<head>
-  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="theme-color" content="#101c35"><title>CampusFlow — Plateforme SaaS scolaire</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="/styles.css"><link rel="stylesheet" href="/theme.css">
-</head>
-<body>
-  <section id="login-screen" class="login-screen">
-    <div class="login-art"><div class="art-brand"><span class="brand-symbol">C</span> CampusFlow</div><div class="art-copy"><span class="eyebrow light">THE SCHOOL OPERATING SYSTEM</span><h1>Une école mieux connectée.<br><em>Un avenir plus clair.</em></h1><p>Le quotidien scolaire, les équipes et les familles réunis dans un seul espace.</p><div class="art-stats"><div><b>01</b><span>Une plateforme</span></div><div><b>04</b><span>Espaces métiers</span></div><div><b>∞</b><span>Possibilités</span></div></div></div><div class="art-foot">CampusFlow · Éducation, simplement.</div></div>
-    <div class="login-panel"><div class="login-box"><div class="mobile-brand"><span class="brand-symbol">C</span> CampusFlow</div><span class="eyebrow">ESPACE SÉCURISÉ</span><h2>Bienvenue 👋</h2><p class="muted">Connectez-vous à votre espace de travail.</p>
-      <form id="login-form"><label>Adresse e-mail<input id="email" type="email" autocomplete="username" placeholder="nom@etablissement.tn" required></label><label>Mot de passe<div class="password-wrap"><input id="password" type="password" autocomplete="current-password" placeholder="Votre mot de passe" required><button type="button" id="toggle-password" class="eye-btn" aria-label="Afficher le mot de passe">◉</button></div></label><div id="login-error" class="form-error"></div><button class="btn btn-primary btn-wide" type="submit">Se connecter <span>→</span></button></form>
-      <button type="button" class="btn btn-secondary btn-wide" onclick="openSchoolRegistration()">Créer un espace établissement →</button>
-      <div class="demo-box hidden" id="demo-box"><div class="demo-title">Comptes de démonstration</div><div class="demo-grid"><button data-demo="directeur.a@demo.tn">Direction</button><button data-demo="admin.a@demo.tn">Admin</button><button data-demo="enseignant.a@demo.tn">Enseignant</button><button data-demo="eleve.a@demo.tn">Élève</button><button data-demo="parent.a@demo.tn">Parent</button><button data-demo="comptable.a@demo.tn">Comptabilité</button></div><small>Mot de passe commun : Demo@2026</small></div>
-    </div><div class="login-legal">© 2026 CampusFlow · Plateforme de démonstration</div></div>
-  </section>
-  <div id="workspace" class="workspace hidden">
-    <aside class="sidebar" id="sidebar"><div class="side-brand"><span class="brand-symbol">C</span><span>Campus<span class="brand-accent">Flow</span><small>EDUCATION PLATFORM</small></span><button id="close-sidebar" class="icon-btn mobile-only">×</button></div><div class="school-switch"><div class="school-avatar">EA</div><div><b id="school-name">École A</b><small>Établissement actif</small></div><span class="switch-caret">⌄</span></div><div class="nav-label">MENU PRINCIPAL</div><nav id="navigation"></nav><div class="sidebar-bottom"><div class="help-card"><div class="help-icon">✦</div><b>Besoin d'aide ?</b><p>Consultez le centre d'assistance CampusFlow.</p><button id="help-btn">Centre d'aide ↗</button></div><div class="side-version">CampusFlow <span>v1.4.1 · SaaS</span></div></div></aside>
-    <div class="main-area"><header class="topbar"><button id="menu-toggle" class="icon-btn">☰</button><div class="breadcrumbs"><span>CampusFlow</span><b>/</b><strong id="crumb-current">Vue d'ensemble</strong></div><div class="top-actions"><button class="icon-btn top-icon" id="search-btn" title="Recherche">⌕</button><button class="icon-btn top-icon notification-btn" id="notification-btn" title="Notifications">♧<i></i></button><div class="profile-menu"><div class="profile-avatar" id="profile-avatar">OM</div><div class="profile-text"><b id="profile-name">Utilisateur</b><small id="profile-role">Direction</small></div><button id="profile-menu-btn" class="icon-btn">⌄</button><div id="profile-dropdown" class="profile-dropdown hidden"><button id="logout-btn">↪ Déconnexion</button></div></div></div></header>
-      <main id="page-content" class="page-content"><div class="loading-state">Chargement de votre espace…</div></main>
-      <footer class="app-footer"><span>© 2026 CampusFlow</span><span>Conçu pour simplifier la vie scolaire <b>✦</b></span></footer>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <meta name="theme-color" content="#101c35" />
+    <title>CampusFlow — Plateforme SaaS scolaire</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Manrope:wght@400;500;600;700;800&family=Cairo:wght@400;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="/styles.css" />
+    <link rel="stylesheet" href="/theme.css" />
+  </head>
+  <body>
+    <section id="login-screen" class="login-screen">
+      <div class="login-art">
+        <div class="art-brand">
+          <span class="brand-symbol">C</span> CampusFlow
+        </div>
+        <div class="art-copy">
+          <span class="eyebrow light">THE SCHOOL OPERATING SYSTEM</span>
+          <h1>
+            Une école mieux connectée.<br /><em>Un avenir plus clair.</em>
+          </h1>
+          <p>
+            Le quotidien scolaire, les équipes et les familles réunis dans un
+            seul espace.
+          </p>
+          <div class="art-stats">
+            <div><b>01</b><span>Une plateforme</span></div>
+            <div><b>04</b><span>Espaces métiers</span></div>
+            <div><b>∞</b><span>Possibilités</span></div>
+          </div>
+        </div>
+        <div class="art-foot">CampusFlow · Éducation, simplement.</div>
+      </div>
+      <div class="login-panel">
+        <div class="login-box">
+          <div class="mobile-brand">
+            <span class="brand-symbol">C</span> CampusFlow
+          </div>
+          <span class="eyebrow">ESPACE SÉCURISÉ</span>
+          <h2>Bienvenue 👋</h2>
+          <p class="muted">Connectez-vous à votre espace de travail.</p>
+          <form id="login-form">
+            <label
+              >Adresse e-mail<input
+                id="email"
+                type="email"
+                autocomplete="username"
+                placeholder="nom@etablissement.tn"
+                required /></label
+            ><label
+              >Mot de passe
+              <div class="password-wrap">
+                <input
+                  id="password"
+                  type="password"
+                  autocomplete="current-password"
+                  placeholder="Votre mot de passe"
+                  required
+                /><button
+                  type="button"
+                  id="toggle-password"
+                  class="eye-btn"
+                  aria-label="Afficher le mot de passe"
+                >
+                  ◉
+                </button>
+              </div></label
+            >
+            <div id="login-error" class="form-error"></div>
+            <button class="btn btn-primary btn-wide" type="submit">
+              Se connecter <span>→</span>
+            </button>
+          </form>
+          <button
+            type="button"
+            class="btn btn-secondary btn-wide"
+            onclick="openSchoolRegistration()"
+          >
+            Créer un espace établissement →
+          </button>
+          <button
+            type="button"
+            class="btn btn-secondary btn-wide"
+            style="margin-top: 8px"
+            onclick="openTrackRequest()"
+          >
+            Suivre ma demande
+          </button>
+          <div class="demo-box hidden" id="demo-box">
+            <div class="demo-title">Comptes de démonstration</div>
+            <div class="demo-grid">
+              <button data-demo="directeur.a@demo.tn">Direction</button
+              ><button data-demo="admin.a@demo.tn">Admin</button
+              ><button data-demo="enseignant.a@demo.tn">Enseignant</button
+              ><button data-demo="eleve.a@demo.tn">Élève</button
+              ><button data-demo="parent.a@demo.tn">Parent</button
+              ><button data-demo="comptable.a@demo.tn">Comptabilité</button>
+            </div>
+            <small>Mot de passe commun : Demo@2026</small>
+          </div>
+        </div>
+        <div class="login-legal">
+          © 2026 CampusFlow · Plateforme de démonstration
+        </div>
+      </div>
+    </section>
+    <div id="workspace" class="workspace hidden">
+      <aside class="sidebar" id="sidebar">
+        <div class="side-brand">
+          <span class="brand-symbol">C</span
+          ><span
+            >Campus<span class="brand-accent">Flow</span
+            ><small>EDUCATION PLATFORM</small></span
+          ><button id="close-sidebar" class="icon-btn mobile-only">×</button>
+        </div>
+        <div class="school-switch">
+          <div class="school-avatar">EA</div>
+          <div>
+            <b id="school-name">École A</b><small>Établissement actif</small>
+          </div>
+          <span class="switch-caret">⌄</span>
+        </div>
+        <div class="nav-label">MENU PRINCIPAL</div>
+        <nav id="navigation"></nav>
+        <div class="sidebar-bottom">
+          <div class="help-card">
+            <div class="help-icon">✦</div>
+            <b>Besoin d'aide ?</b>
+            <p>Consultez le centre d'assistance CampusFlow.</p>
+            <button id="help-btn">Centre d'aide ↗</button>
+          </div>
+          <div class="side-version">CampusFlow <span>v1.4.1 · SaaS</span></div>
+        </div>
+      </aside>
+      <div class="main-area">
+        <header class="topbar">
+          <button id="menu-toggle" class="icon-btn">☰</button>
+          <div class="breadcrumbs">
+            <span>CampusFlow</span><b>/</b
+            ><strong id="crumb-current">Vue d'ensemble</strong>
+          </div>
+          <div class="top-actions">
+            <button class="icon-btn top-icon" id="search-btn" title="Recherche">
+              ⌕</button
+            ><button
+              class="icon-btn top-icon notification-btn"
+              id="notification-btn"
+              title="Notifications"
+            >
+              ♧<i></i>
+            </button>
+            <div class="profile-menu">
+              <div class="profile-avatar" id="profile-avatar">OM</div>
+              <div class="profile-text">
+                <b id="profile-name">Utilisateur</b
+                ><small id="profile-role">Direction</small>
+              </div>
+              <button id="profile-menu-btn" class="icon-btn">⌄</button>
+              <div id="profile-dropdown" class="profile-dropdown hidden">
+                <button id="logout-btn">↪ Déconnexion</button>
+              </div>
+            </div>
+          </div>
+        </header>
+        <main id="page-content" class="page-content">
+          <div class="loading-state">Chargement de votre espace…</div>
+        </main>
+        <footer class="app-footer">
+          <span>© 2026 CampusFlow</span
+          ><span>Conçu pour simplifier la vie scolaire <b>✦</b></span>
+        </footer>
+      </div>
     </div>
-  </div>
-  <div id="toast-region" class="toast-region" aria-live="polite"></div>
-  <script src="/app.js"></script><script src="/bi.js"></script><script src="/v6.js"></script><script src="/v7.js"></script><script src="/i18n.js"></script>
-</body></html>
+    <div id="toast-region" class="toast-region" aria-live="polite"></div>
+    <script src="/app.js"></script>
+    <script src="/bi.js"></script>
+    <script src="/v6.js"></script>
+    <script src="/v7.js"></script>
+    <script src="/i18n.js"></script>
+  </body>
+</html>
